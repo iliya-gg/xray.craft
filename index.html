@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5fbf5">
+<title>XrayCraft | دنیای جدید بازی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--green:#39bd70;--green2:#79e3a1;--ink:#17251d;--muted:#718078;--line:#e4eee7;--glass:rgba(255,255,255,.72)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6faf7;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 78% 12%,#dff9e8 0,transparent 26%),radial-gradient(circle at 12% 65%,#e8f7ed 0,transparent 28%),linear-gradient(135deg,#fbfdfb,#f1f8f3)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:radial-gradient(#9ccaaa 1px,transparent 1px);background-size:25px 25px}
+header{height:82px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(6%,calc((100% - 1180px)/2));background:rgba(250,253,250,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid #dcebe0}
+.brand{display:flex;align-items:center;gap:11px;font-size:1.28rem;font-weight:900;letter-spacing:-.7px;color:#17251d}
+.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#8af0ae,#35b96b);display:grid;place-items:center;color:white;box-shadow:0 7px 18px #3dbd7040;font-size:1.15rem}
+.brand span{color:var(--green)}
+nav{display:flex;align-items:center;gap:7px}
+nav a{font-size:.88rem;color:#59675f;text-decoration:none;padding:10px 15px;border-radius:12px;cursor:pointer;transition:.2s}
+nav a:hover{color:#159653;background:#e8f8ed}
+.nav-cta{background:#1b2b21;color:white!important;padding:11px 18px;border-radius:13px}
+.nav-cta:hover{background:#2caa62;color:white}
+.hero{max-width:1240px;min-height:690px;margin:auto;padding:100px 5% 90px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;position:relative}
+.hero-copy{position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid #d7eddd;background:#ffffffa8;border-radius:999px;color:#29985a;font-size:.82rem;font-weight:700;box-shadow:0 8px 24px #a5cdb013}
+.pulse{width:8px;height:8px;border-radius:50%;background:#42cb79;box-shadow:0 0 0 5px #42cb791c}
+h1{font-size:clamp(2.6rem,5.6vw,5.3rem);line-height:1.24;letter-spacing:-2.7px;margin:24px 0 18px;font-weight:900;color:#17251d}
+h1 em{font-style:normal;color:#37b96e;position:relative}
+.hero-copy>p{max-width:570px;color:#748279;font-size:1.08rem;line-height:2.2;margin:0 0 30px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:14px 22px;border-radius:14px;font-weight:800;font-size:.92rem;transition:transform .22s,box-shadow .22s,background .22s;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#55d889,#2db66a);color:white;box-shadow:0 12px 25px #39bd7035}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 17px 30px #39bd7048}
+.btn-light{background:#ffffffb8;border:1px solid #dce9df;color:#405148}
+.btn-light:hover{transform:translateY(-3px);background:white}
+.hero-visual{height:450px;position:relative;display:grid;place-items:center}
+.orb{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#e7f9ec 38%,#c9efd5 72%,#b5e7c5 100%);box-shadow:inset 0 0 45px #fff,0 30px 90px #6fbd8730}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #ffffffc9;border-radius:50%;inset:24px;transform:rotate(-25deg) scaleY(.35)}
+.orb:after{inset:0;transform:rotate(35deg) scaleY(.55);border-color:#9cdbb2}
+.creeper-float{position:relative;z-index:3;width:210px;height:265px;filter:drop-shadow(0 28px 25px #2474472d);animation:levitate 5s ease-in-out infinite}
+.creeper-head{width:174px;height:174px;margin:auto;background:linear-gradient(145deg,#8bea9e,#43c876);border:9px solid #fff;border-radius:30px;box-shadow:inset -13px -15px 25px #1c9a5133,0 15px 35px #4abf7935;position:relative}
+.creeper-head:before{content:"";position:absolute;left:34px;top:49px;width:28px;height:28px;background:#183c2b;border-radius:5px;box-shadow:70px 0 #183c2b,35px 36px #183c2b,0 72px #183c2b,70px 72px #183c2b,35px 72px #183c2b}
+.creeper-body{width:112px;height:93px;margin:-2px auto 0;background:linear-gradient(145deg,#82e99b,#39b96b);border:8px solid white;border-top:0;border-radius:0 0 23px 23px;clip-path:polygon(0 0,100% 0,100% 100%,69% 100%,69% 54%,31% 54%,31% 100%,0 100%);filter:drop-shadow(0 10px 12px #24744722)}
+.float-chip{position:absolute;z-index:4;background:#ffffffbd;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:16px;padding:12px 16px;box-shadow:0 14px 35px #345d4318;color:#516158;font-size:.8rem}
+.float-chip b{display:block;color:#1c9d58;font-size:1rem}
+.chip-one{top:52px;right:0;animation:levitate 4.5s ease-in-out infinite}
+.chip-two{bottom:62px;left:0;animation:levitate 5.2s ease-in-out -1s infinite}
+.spark{position:absolute;width:10px;height:10px;background:#65d78d;border-radius:3px;transform:rotate(45deg);opacity:.7}
+.spark.s1{top:45px;left:22%}.spark.s2{right:12%;bottom:65px;width:15px;height:15px}
+@keyframes levitate{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-19px) rotate(2deg)}}
+.section{max-width:1160px;margin:0 auto;padding:65px 24px 100px}
+.section-head{text-align:center;margin-bottom:35px}
+.kicker{color:#31ad66;font-size:.82rem;font-weight:800;letter-spacing:.3px}
+.section h2{font-size:clamp(1.7rem,3.8vw,2.7rem);margin:8px 0;color:#1d2b22;letter-spacing:-1px}
+.section-head p{margin:0;color:#829087}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;overflow:hidden;text-align:right;padding:27px 25px 26px;min-height:220px;border-radius:22px;border:1px solid #fff;background:linear-gradient(145deg,#ffffffd9,#f4faf5c9);box-shadow:0 16px 45px #345b4110, inset 0 1px #fff;cursor:pointer;transition:transform .28s,box-shadow .28s,border-color .28s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,#dff8e7,transparent 55%);opacity:.75;pointer-events:none}
+.card:hover{transform:translateY(-8px);box-shadow:0 25px 55px #345b411b;border-color:#b9ebc8}
+.card>*{position:relative}
+.card-icon{width:52px;height:52px;border-radius:16px;background:#e5f8eb;color:#2cb469;display:grid;place-items:center;font-size:1.55rem;margin-bottom:18px}
+.card h3{font-size:1.07rem;margin:0 0 9px;color:#203027}
+.card p{font-size:.88rem;line-height:1.9;color:#7a8980;margin:0}
+.card .arrow{position:absolute;left:23px;bottom:25px;color:#38b76d;font-size:1.25rem}
+.page{display:none;max-width:1000px;min-height:75vh;margin:auto;padding:65px 24px 110px}
+.page.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#269e5c;background:#ffffffa8;border:1px solid #deece1;border-radius:12px;padding:10px 15px;margin-bottom:30px}
+.page h2{text-align:center;font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 30px;letter-spacing:-1px}
+.glass-panel{background:linear-gradient(135deg,#ffffffd9,#f2faf4c9);border:1px solid white;border-radius:24px;padding:36px;box-shadow:0 20px 60px #315d3b12;backdrop-filter:blur(16px);color:#58685e;font-size:1.12rem;line-height:2.4;text-align:center}
+.rules,.steps{display:grid;gap:14px}
+.info{display:flex;align-items:flex-start;gap:17px;padding:21px 23px;background:#ffffffb9;border:1px solid white;border-radius:18px;box-shadow:0 12px 35px #315d3b0c;line-height:2.1;color:#58675e;transition:.2s}
+.info:hover{transform:translateY(-3px);box-shadow:0 17px 40px #315d3b15}
+.num{flex:0 0 39px;height:39px;border-radius:13px;display:grid;place-items:center;background:#e1f7e8;color:#219c57;font-weight:900}
+.info strong{color:#26372c}
+footer{padding:27px 20px;text-align:center;color:#91a096;border-top:1px solid #e3eee6;font-size:.84rem}
+footer b{color:#2eae65}
+@media(max-width:800px){header{padding:0 4%;height:auto;min-height:76px;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}nav{gap:0;flex-wrap:wrap}nav a{padding:8px 10px;font-size:.78rem}.hero{grid-template-columns:1fr;padding-top:65px;text-align:center;gap:5px}.hero-copy>p{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-visual{height:350px}.orb{width:280px;height:280px}.creeper-float{transform:scale(.82)}.chip-one{right:4%}.chip-two{left:4%}.cards{grid-template-columns:1fr}.section{padding-top:45px}.glass-panel{padding:25px 20px}.page{padding-top:45px}}
+@media(max-width:440px){.brand{font-size:1.1rem}.hero-visual{height:310px}.orb{width:245px;height:245px}.creeper-float{transform:scale(.72)}.float-chip{font-size:.7rem;padding:9px 12px}.chip-one{top:25px}.chip-two{bottom:35px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark">✦</div> Xray<span>Craft</span></div>
+  <nav>
+    <a onclick="goHome()">خانه</a>
+    <a onclick="showPage('good')">مزایای سرور</a>
+    <a onclick="showPage('rules')">قوانین</a>
+    <a onclick="showPage('join')">آموزش ورود</a>
+    <a class="nav-cta" onclick="showPage('join')">شروع بازی ↗</a>
+  </nav>
+</header>
+<section id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="pill"><span class="pulse"></span> ماجراجویی، دوستی و ساختن دنیای خودت</div>
+      <h1>به دنیای <em>XrayCraft</em><br>خوش آمدید!</h1>
+      <p>در این سایت میتوانید با سرور XrayCraft با بهترین پینگ و با دوستان خود ماینکرافت بازی کنید.</p>
+      <div class="actions">
+        <a class="btn btn-primary" onclick="showPage('join')">راهنمای ورود به سرور <span>←</span></a>
+        <a class="btn btn-light" onclick="showPage('good')">با سرور آشنا شو</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="کریپر شناور">
+      <div class="orb"></div><span class="spark s1"></span><span class="spark s2"></span>
+      <div class="creeper-float"><div class="creeper-head"></div><div class="creeper-body"></div></div>
+      <div class="float-chip chip-one">دنیای تو، قوانین تو<b>بازی با دوستان</b></div>
+      <div class="float-chip chip-two">⛏ <b>وقت ماجراجوییه!</b></div>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-head"><div class="kicker">X R A Y C R A F T</div><h2>ماجراجویی تو از اینجا شروع می‌شود</h2><p>یک دنیای تازه، دوستان تازه و کلی خاطره برای ساختن؛ آماده‌ای؟</p></div>
+    <div class="cards">
+      <article class="card" onclick="showPage('good')"><div class="card-icon">✧</div><h3>خوبی‌های XrayCraft نسبت به سرورهای دیگر</h3><p>ببین چرا XrayCraft می‌تواند انتخاب بعدی تو باشد.</p><span class="arrow">←</span></article>
+      <article class="card" onclick="showPage('rules')"><div class="card-icon">⌑</div><h3>قوانین سرور</h3><p>قوانین ساده‌ای برای تجربه‌ای بهتر و منصفانه‌تر.</p><span class="arrow">←</span></article>
+      <article class="card" onclick="showPage('join')"><div class="card-icon">➜</div><h3>چگونه وارد سرور XrayCraft شویم؟</h3><p>مراحل ورود را قدم‌به‌قدم دنبال کن.</p><span class="arrow">←</span></article>
+    </div>
+  </section>
+  <section class="section" style="padding-top:5px">
+    <div class="section-head"><div class="kicker">YOUR WORLD. YOUR STORY.</div><h2>در XrayCraft چه چیزی منتظر توست؟</h2><p>اینجا فقط قرار نیست بازی کنی؛ قرار است دنیای خودت را بسازی.</p></div>
+    <div class="cards">
+      <article class="card" style="cursor:default"><div class="card-icon">⌂</div><h3>خانه‌ای برای خودت بساز</h3><p>از یک کلبه کوچک شروع کن، منابع جمع کن و کم‌کم خانه‌ای بساز که امضای خودت را داشته باشد. یادت باشد به سازه‌های دیگر بازیکنان احترام بگذاری.</p></article>
+      <article class="card" style="cursor:default"><div class="card-icon">♧</div><h3>با دیگران همکاری کن</h3><p>با دوستانت گروه تشکیل بده، برای ماجراجویی برنامه بریز و تجربه‌های بازی را با هم شیرین‌تر کن. همکاری، دنیای بازی را جذاب‌تر می‌کند.</p></article>
+      <article class="card" style="cursor:default"><div class="card-icon">◇</div><h3>تجارت و خریدوفروش</h3><p>طبق قوانین سرور می‌توانی فروشگاه خودت را راه‌اندازی کنی و آیتم‌هایت را به دیگر بازیکنان پیشنهاد بدهی. منصفانه معامله کن و به توافق‌ها پایبند باش.</p></article>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="glass-panel" style="text-align:right">
+      <div class="kicker">BE A GOOD PLAYER</div>
+      <h2 style="font-size:1.7rem;margin:8px 0 12px;color:#203027">یک ماجراجوی واقعی، منصفانه بازی می‌کند.</h2>
+      <p style="margin:0">دنیای چندنفره وقتی لذت‌بخش است که همه احساس امنیت و احترام داشته باشند. وسایل دیگران را برندار، به خانه‌ها و ساخته‌هایشان آسیب نزن، از ابزار تقلب استفاده نکن و اگر فروشگاهی ساختی، با صداقت معامله کن. با رعایت همین چند اصل، می‌توانیم کنار هم یک جامعه دوستانه بسازیم.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="section-head"><div class="kicker">QUICK START</div><h2>قبل از ورود این‌ها را بدان</h2><p>چند نکته ساده برای اینکه شروع راحت‌تری داشته باشی.</p></div>
+    <div class="rules">
+      <div class="info"><span class="num">✓</span><div><strong>آدرس سرور را دقیق وارد کن</strong><br>آدرس اعلام‌شده برای اتصال در این راهنما <b dir="ltr">XrayCraft.com</b> است. آن را بدون فاصله وارد کن.</div></div>
+      <div class="info"><span class="num">✓</span><div><strong>قوانین را پیش از بازی بخوان</strong><br>با دانستن قوانین، از دردسرهای ناخواسته جلوگیری می‌کنی و به تجربه بهتر همه کمک می‌کنی.</div></div>
+      <div class="info"><span class="num">✓</span><div><strong>اطلاعات حسابت را محرمانه نگه دار</strong><br>رمز عبورت را در اختیار دیگران قرار نده و اطلاعات ورود را فقط در مسیر رسمی و مطمئن سرور وارد کن.</div></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="section-head"><div class="kicker">FAQ</div><h2>سؤال‌های پرتکرار</h2><p>پاسخ چند سؤال که ممکن است قبل از ورود داشته باشی.</p></div>
+    <div class="rules">
+      <div class="info"><span class="num">؟</span><div><strong>آدرس سرور چیست؟</strong><br>در راهنمای فعلی سایت، آدرس اتصال <b dir="ltr">XrayCraft.com</b> درج شده است.</div></div>
+      <div class="info"><span class="num">؟</span><div><strong>آیا می‌توانم فروشگاه داشته باشم؟</strong><br>بله؛ طبق قوانین نوشته‌شده، بازیکنان می‌توانند فروشگاه باز کنند و آیتم‌هایشان را بفروشند.</div></div>
+      <div class="info"><span class="num">؟</span><div><strong>اگر قوانین را رعایت نکنم چه می‌شود؟</strong><br>برای حفظ محیط منصفانه، قوانین سرور باید رعایت شوند. برای جزئیات نوع برخورد با تخلف‌ها، از مدیریت سرور راهنمایی بگیر.</div></div>
+      <div class="info"><span class="num">؟</span><div><strong>چطور وارد سرور شوم؟</strong><br>به بخش «چگونه وارد سرور شویم؟» برو و مراحل را به ترتیب انجام بده.</div></div>
+    </div>
+  </section>
+</section>
+<section class="page" id="good">
+  <a class="back" onclick="goHome()">→ بازگشت به صفحه اصلی</a>
+  <h2>چرا XrayCraft؟</h2>
+  <div class="glass-panel">XrayCraft میتواند بهترین انتخاب شما برای یک سرور ماینکرافت باشد که با پایین ترین پینگ و با دوستان خود بازی کنید.</div>
+  <div class="rules" style="margin-top:22px">
+    <div class="info"><span class="num">01</span><div><strong>تجربه‌ای که با دوستانت می‌سازی</strong><br>در کنار دوستانت دنیای مشترک بسازید، منابع جمع کنید، ماجراجویی کنید و برای ساخت‌وسازهای بزرگ با هم برنامه بریزید.</div></div>
+    <div class="info"><span class="num">02</span><div><strong>فرصت ساخت‌وساز و خلاقیت</strong><br>از طراحی خانه و مزرعه تا ساخت فروشگاه؛ ایده‌هایت را به دنیای بازی بیاور و نتیجه تلاش خودت را ببین.</div></div>
+    <div class="info"><span class="num">03</span><div><strong>خریدوفروش بین بازیکنان</strong><br>می‌توانی فروشگاه خودت را داشته باشی و آیتم‌هایت را عرضه کنی. قیمت‌گذاری منصفانه و رفتار محترمانه، معامله‌ها را بهتر می‌کند.</div></div>
+    <div class="info"><span class="num">04</span><div><strong>قوانین برای بازی منصفانه</strong><br>ممنوعیت دزدی، تخریب خانه دیگران و استفاده از چیت کمک می‌کند بازیکنان با خیال راحت‌تری بازی کنند.</div></div>
+  </div>
+</section>
+<section class="page" id="rules">
+  <a class="back" onclick="goHome()">→ بازگشت به صفحه اصلی</a>
+  <h2>قوانین سرور XrayCraft</h2>
+  <div class="rules">
+    <div class="info"><span class="num">۱</span><div><strong>قانون اول</strong><br>شما اجازه دزدیدن آیتم‌های دیگر بازیکنان را ندارید.</div></div>
+    <div class="info"><span class="num">۲</span><div><strong>قانون دوم</strong><br>شما اجازه خراب کردن خانه دیگر بازیکنان را ندارید.</div></div>
+    <div class="info"><span class="num">۳</span><div>شما می‌توانید در سرور فروشگاه باز کنید و آیتم‌های خود را به فروش بگذارید.</div></div>
+    <div class="info"><span class="num">۴</span><div><strong>قانون چهارم</strong><br>اگر حتی یک چیت در فایل‌های بازی شما وجود داشته باشد، نمی‌توانید وارد سرور شوید.</div></div>
+    <div class="info"><span class="num">۵</span><div><strong>قانون پنجم</strong><br>فقط از طریق سایت خود سرور آموزش ورود به سرور را تماشا کنید تا حساب کاربری شما توسط دیگر افراد دزدیده نشود!</div></div>
+  </div>
+</section>
+<section class="page" id="join">
+  <a class="back" onclick="goHome()">→ بازگشت به صفحه اصلی</a>
+  <h2>چگونه وارد سرور XrayCraft شویم؟</h2>
+  <div class="steps">
+    <div class="info"><span class="num">۱</span><div>بازی را با هر لانچری که دارید اجرا کنید.</div></div>
+    <div class="info"><span class="num">۲</span><div>وارد بخش <strong>Multiplayer</strong> شوید.</div></div>
+    <div class="info"><span class="num">۳</span><div>روی گزینه <strong>اضافه کردن سرور (Add Server)</strong> کلیک کنید.</div></div>
+    <div class="info"><span class="num">۴</span><div>در بخش آدرس سرور (Server Address)، کلمه <strong dir="ltr">XrayCraft.com</strong> را بنویسید و گزینه اضافه کردن را بزنید.</div></div>
+    <div class="info"><span class="num">۵</span><div>شماره تلفن خود را وارد کنید و یک نام و رمز برای خود انتخاب کنید و وارد سرور شوید.</div></div>
+  </div>
+  <div class="glass-panel" style="margin-top:22px;font-size:.98rem;text-align:right">
+    <strong style="color:#269e5c">نکته امنیتی</strong><br>
+    رمز عبورت را با هیچ‌کس به اشتراک نگذار. اگر صفحه‌ای خارج از مسیر رسمی سرور از تو اطلاعات ورود خواست، پیش از وارد کردن اطلاعات، از مدیران سرور مطمئن شو.
+  </div>
+</section>
+<footer>دنیای خودت را بساز، به دیگران احترام بگذار و از بازی لذت ببر. <br>ساخته‌شده با <span style="color:#36b96d">♥</span> برای <b>XrayCraft</b></footer>
+<script>
+function showPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
